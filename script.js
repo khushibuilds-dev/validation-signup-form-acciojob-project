@@ -27,3 +27,31 @@ function checkMail() {
     }
     showGreen();
 }
+
+function checkPwd() {
+    var pass = pwdBox.value;
+    if (pass.length > 8) {
+        err2.style.display = "none";
+        pFlag = true;
+    } else {
+        err2.style.display = "block";
+        pFlag = false;
+    }
+    showGreen();
+}
+
+myForm.onsubmit = function(event) {
+    event.preventDefault();
+    checkMail();
+    checkPwd();
+
+    if (mFlag && pFlag) {
+        var ans = confirm("Do you want to submit?");
+        if (ans == true) {
+            alert("Successful signup!");
+        } else {
+            myForm.reset();
+            location.reload();
+        }
+    }
+};
