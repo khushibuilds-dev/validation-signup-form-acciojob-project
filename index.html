@@ -14,7 +14,15 @@
                 <input type="text" id="mail" placeholder="Example@email.com" onchange="checkMail()">
                 <span id="err1" class="red">Make sure email is more than 3 characters and has @ and a .</span>
             </div>
+    <div class="field">
+                <label>Password</label>
+                <input type="password" id="pwd" placeholder="Your Password" onchange="checkPwd()">
+                <span id="err2" class="red">Make sure password is more than 8 characters.</span>
+            </div>
 
+            <p id="okText" class="green"></p>
+
+            <button type="submit" id="btn">Submit</button>
           
         </form>
     </div>
