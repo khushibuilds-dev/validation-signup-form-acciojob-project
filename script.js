@@ -7,3 +7,23 @@ var myForm = document.getElementById("myForm");
 
 var mFlag = false;
 var pFlag = false;
+
+function showGreen() {
+    if (mFlag == true && pFlag == true) {
+        okText.innerText = "All good to go!";
+    } else {
+        okText.innerText = "";
+    }
+}
+
+function checkMail() {
+    var text = mailBox.value;
+    if (text.length > 3 && text.indexOf("@") != -1 && text.indexOf(".") != -1) {
+        err1.style.display = "none";
+        mFlag = true;
+    } else {
+        err1.style.display = "block";
+        mFlag = false;
+    }
+    showGreen();
+}
